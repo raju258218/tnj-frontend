@@ -1,9 +1,11 @@
 import React,{ useState } from "react";
 import { Link } from "react-router-dom";
 import CreateBusinessModal from "./CreateBusinessModal"
+import AuthModal from "./AuthModal";
 
 const Header = () => {
   const [showBusinessModal, setShowBusinessModal] = useState(false);
+  const [showAuth, setShowAuth] = useState(false);
   return (
     <>
     <header className="h-20 shadow-md bg-white flex items-center justify-between px-8">
@@ -30,20 +32,13 @@ const Header = () => {
       </nav>
 
       {/* RIGHT : AUTH */}
-      <div className="flex gap-4">
-        <Link
-          to="/login"
-          className="px-4 py-2 border border-emerald-600 text-emerald-600 rounded hover:bg-emerald-50"
-        >
-          Login
-        </Link>
-        <Link
-          to="/register"
-          className="px-4 py-2 bg-emerald-600 text-white rounded hover:bg-emerald-700"
-        >
-          Register
-        </Link>
-      </div>
+      <button
+  onClick={() => setShowAuth(true)}
+  className="px-4 py-2 border border-emerald-600 text-emerald-600 rounded"
+>
+  Login / Register
+</button>
+{showAuth && <AuthModal onClose={() => setShowAuth(false)} />}
 
     </header>
     {showBusinessModal && (
